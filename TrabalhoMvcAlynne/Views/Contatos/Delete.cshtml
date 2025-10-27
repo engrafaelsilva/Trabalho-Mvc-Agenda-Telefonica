@@ -1,0 +1,18 @@
+﻿@model TrabalhoMvcAlynne.Models.Contato
+
+<h2>Excluir Contato</h2>
+
+<h4>Você tem certeza que deseja excluir este contato?</h4>
+
+<div>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>Telefone:</strong> @Model.Telefone</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
